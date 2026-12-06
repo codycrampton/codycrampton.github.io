@@ -1,71 +1,9 @@
-const SITE_PASSWORD = "cody2026";
-const AUTH_KEY = "cc-site-access-granted";
-
-const body = document.body;
-const loginScreen = document.getElementById("login-screen");
-const siteShell = document.getElementById("site-shell");
-const loginForm = document.getElementById("login-form");
-const passwordInput = document.getElementById("site-password");
-const togglePasswordBtn = document.getElementById("toggle-password");
-const loginError = document.getElementById("login-error");
 const navToggleBtn = document.getElementById("nav-toggle");
 const topNav = document.querySelector(".top-nav");
 const navLinks = document.querySelectorAll(".nav-link");
 const revealSections = document.querySelectorAll(".reveal");
 const progressBar = document.getElementById("scroll-progress");
 const tiltCards = document.querySelectorAll(".tilt-card");
-
-function setAuthState(unlocked, { persist = false } = {}) {
-  body.classList.toggle("site-unlocked", unlocked);
-  body.classList.toggle("site-locked", !unlocked);
-
-  if (siteShell) {
-    siteShell.setAttribute("aria-hidden", unlocked ? "false" : "true");
-  }
-  if (loginScreen) {
-    loginScreen.setAttribute("aria-hidden", unlocked ? "true" : "false");
-  }
-
-  if (persist) {
-    if (unlocked) {
-      sessionStorage.setItem(AUTH_KEY, "1");
-    } else {
-      sessionStorage.removeItem(AUTH_KEY);
-    }
-  }
-}
-
-setAuthState(sessionStorage.getItem(AUTH_KEY) === "1");
-
-if (passwordInput && body.classList.contains("site-locked")) {
-  setTimeout(() => passwordInput.focus(), 80);
-}
-
-if (loginForm && passwordInput) {
-  loginForm.addEventListener("submit", (event) => {
-    event.preventDefault();
-    const enteredPassword = passwordInput.value.trim();
-
-    if (enteredPassword === SITE_PASSWORD) {
-      loginError.textContent = "";
-      setAuthState(true, { persist: true });
-      passwordInput.value = "";
-      return;
-    }
-
-    setAuthState(false, { persist: true });
-    loginError.textContent = "Incorrect password. Please try again.";
-    passwordInput.select();
-  });
-}
-
-if (togglePasswordBtn && passwordInput) {
-  togglePasswordBtn.addEventListener("click", () => {
-    const reveal = passwordInput.type === "password";
-    passwordInput.type = reveal ? "text" : "password";
-    togglePasswordBtn.textContent = reveal ? "Hide" : "Show";
-  });
-}
 
 if (navToggleBtn && topNav) {
   navToggleBtn.addEventListener("click", () => {
